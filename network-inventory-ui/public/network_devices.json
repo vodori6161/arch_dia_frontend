@@ -1,0 +1,27 @@
+ [
+    {
+        "device_name": "Router A",
+        "ip_address": "192.168.1.1",
+        "location": "Data Center 1",
+        "status": "Active"
+    },
+    {
+        "device_name": "Switch B",
+        "ip_address": "192.168.1.2",
+        "location": "Data Center 2",
+        "status": "Inactive"
+    },
+    {
+        "device_name": "Firewall C",
+        "ip_address": "192.168.1.3",
+        "location": "Head Office",
+        "status": "Active"
+    },
+    {
+        "device_name": "Access Point D",
+        "ip_address": "192.168.1.4",
+        "location": "Branch Office",
+        "status": "Active"
+    }
+]
+

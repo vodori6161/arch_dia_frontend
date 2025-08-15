@@ -1,0 +1,34 @@
+.home {
+  color: white;
+  padding: 20px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+.home-heading{
+    color: black;
+}
+.card {
+  flex: 1;
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.total {
+  background-color: #37474f;
+}
+
+.online {
+  background-color: #2e7d32;
+}
+
+.offline {
+  background-color: #c62828;
+}
