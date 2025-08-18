@@ -7,7 +7,8 @@ function Sidebar() {
     <nav className="sidebar">
       <h2>Network Dashboard</h2>
       <ul>
-        <li><Link to="/">Network Structure</Link></li>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/network-structure">Network Structure</Link></li>
         <li><Link to="/add-devices">Add Devices</Link></li>
         <li><Link to="/device-details">Device Details</Link></li>
       </ul>

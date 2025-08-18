@@ -1,14 +1,14 @@
 .app {
   display: flex;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  height: 100vh;
+  height: 120vh;
   background-color: #f4f6f8;
 }
 
 .main-content {
   flex: 1;
   padding: 20px;
-  overflow-y: auto;
+  overflow-y: hidden;
 }
 
 

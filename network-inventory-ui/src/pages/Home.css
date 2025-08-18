@@ -1,34 +1,51 @@
+/* Base container */
 .home {
-  color: white;
-  padding: 20px;
+  padding: 40px;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
+/* Heading */
+.home-heading {
+  color: #1f2937;
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+/* Cards container */
 .cards {
   display: flex;
-  gap: 20px;
-  margin-top: 20px;
+  gap: 30px;
+  width: 100%;
+  max-width: 900px;
+  justify-content: center;
 }
-.home-heading{
-    color: black;
-}
+
+/* Individual card */
 .card {
   flex: 1;
-  padding: 20px;
-  border-radius: 8px;
+  padding: 30px;
+  border-radius: 12px;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 500;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  transition: transform 0.2s ease;
 }
 
-.total {
-  background-color: #37474f;
+.card:hover {
+  transform: translateY(-5px);
 }
 
-.online {
-  background-color: #2e7d32;
-}
-
-.offline {
-  background-color: #c62828;
+/* Responsive layout */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    gap: 20px;
+  }
 }
