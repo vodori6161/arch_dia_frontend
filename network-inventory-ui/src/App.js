@@ -6,7 +6,8 @@ import AddDevices from './pages/AddDevices';
 import DeviceDetails from './pages/DeviceDetails';
 import Home from './pages/Home';
 import './App.css';
-
+import SearchDevice from './pages/SearchDevice';
+import Footer from './component/Footer';
 function App() {
   return (
     <Router>
@@ -18,8 +19,10 @@ function App() {
             <Route path="/network-structure" element={<NetworkStructure />} />
             <Route path="/add-devices" element={<AddDevices />} />
             <Route path="/device-details" element={<DeviceDetails />} />
+            <Route path = "/search-device" element={<SearchDevice/>}/>
           </Routes>
         </main>
+        <Footer/>
       </div>
     </Router>
   );

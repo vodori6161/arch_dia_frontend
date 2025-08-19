@@ -1,49 +1,42 @@
 .sidebar {
-  width: 240px;
-  background-color: #1e2a32;
-  color: #ffffff;
-  padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  width: 220px;
+  background-color: #1e1e2f;
+  color: white;
+  padding: 20px;
+  height: 105vh;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
 }
 
-.sidebar h2 {
-  margin-bottom: 30px;
-  font-size: 22px;
-  font-weight: 600;
-  color: #00b4d8;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.sidebar-title {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  text-align: center;
 }
 
-.sidebar ul {
+.sidebar-list {
   list-style: none;
   padding: 0;
-  margin: 0;
 }
 
-.sidebar li {
-  margin-bottom: 18px;
+.sidebar-list li {
+  margin: 15px 0;
 }
 
-.sidebar a {
-  display: block;
-  padding: 10px 15px;
-  border-radius: 6px;
-  color: #e0f7fa;
+.sidebar-list a {
+  display: flex;
+  align-items: center;
   text-decoration: none;
-  font-weight: 500;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
 }
 
-.sidebar a:hover {
-  background-color: #00b4d8;
-  color: #ffffff;
+.sidebar-list a:hover {
+  background-color: #2f2f4f;
 }
 
-.sidebar a.active {
-  background-color: #0077b6;
-  color: #ffffff;
+.sidebar-icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
 }
