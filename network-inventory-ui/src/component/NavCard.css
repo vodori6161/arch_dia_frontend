@@ -1,0 +1,38 @@
+.nav-card {
+  flex: 1;
+  min-width: 200px;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.nav-card:hover {
+  transform: translateY(-5px);
+}
+
+.nav-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.device-details {
+  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+}
+
+.add-device {
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+}
+
+.search-device {
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+}
+
+.network-structure {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
