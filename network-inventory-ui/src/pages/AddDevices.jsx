@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import "./AddDevices.css"; // Add this line for external CSS
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const isValidIPv4 = (ip) =>
   /^(\d{1,3}\.){3}\d{1,3}$/.test(ip) &&
@@ -33,7 +35,8 @@ function AddDevices() {
       return;
     }
     // TODO: Submit form data to backend
-    setSuccess(true);
+    toast.success("Device added successfully!");
+
     setForm({
       deviceName: "",
       serialNumber: "",
@@ -137,6 +140,8 @@ function AddDevices() {
           </button>
         </form>
       </div>
+      <ToastContainer position="top-center" autoClose={3000} />
+
     </div>
   );
 }
