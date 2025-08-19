@@ -1,0 +1,108 @@
+.add-device-bg {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+
+.add-device-card {
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  border-radius: 18px;
+  padding: 36px 32px 32px 32px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  animation: fadeIn 0.8s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.add-device-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #73b7fa;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.add-device-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.add-device-field label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+
+.add-device-input {
+  margin-top: 7px;
+  padding: 10px 14px;
+  border: 1.5px solid #1976d2;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f7fafd;
+  transition: border 0.2s;
+  outline: none;
+}
+
+.add-device-input:focus {
+  border-color: #43cea2;
+  background: #e3f2fd;
+}
+
+.add-device-btn {
+  margin-top: 10px;
+  padding: 12px 0;
+  background: rgb(127, 227, 255);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(67,206,162,0.12);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.add-device-btn:hover {
+  background: linear-gradient(90deg, #43cea2 0%, #1976d2 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.add-device-error {
+  color: #d32f2f;
+  background: #ffebee;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.add-device-success {
+  color: #388e3c;
+  background: #e8f5e9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+  text-align: center;
+  animation: popIn 0.5s;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9);}
+  to { opacity: 1; transform: scale(1);} }
