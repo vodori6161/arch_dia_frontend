@@ -1,0 +1,35 @@
+[
+  {
+    "deviceName": "Core Router",
+    "serialNumber": "SN-12345",
+    "type": "router",
+    "ipAddress": "192.168.0.1",
+    "location": "India/Chennai/DataCenter-1",
+    "status": "active"
+  },
+  {
+    "deviceName": "Firewall Alpha",
+    "serialNumber": "FW-98765",
+    "type": "firewall",
+    "ipAddress": "192.168.0.2",
+    "location": "India/Chennai/DataCenter-2",
+    "status": "inactive"
+  },
+  {
+    "deviceName": "Core Router",
+    "serialNumber": "SN-12345",
+    "type": "router",
+    "ipAddress": "192.168.0.3",
+    "location": "USA/California/DataCenter-1",
+    "status": "active"
+  },
+  {
+    "deviceName": "Firewall Alpha",
+    "serialNumber": "FW-98765",
+    "type": "firewall",
+    "ipAddress": "192.168.0.4",
+    "location": "USA/Florida/DataCenter-2",
+    "status": "inactive"
+  }
+]
+ 
