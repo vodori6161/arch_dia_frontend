@@ -85,10 +85,10 @@ function AddDevices() {
           </div>
           <div className="add-device-field">
             <label>
-              Type
+             Component Name
               <select
-                name="type"
-                value={form.type}
+                name="componentName"
+                value={form.componentName}
                 onChange={handleChange}
                 required
                 className="add-device-input"
@@ -100,6 +100,22 @@ function AddDevices() {
                 <option value="Server">Server</option>
                 <option value="Other">Other</option>
               </select>
+            </label>
+          </div>
+
+           <div className="add-device-field">
+            <label>
+              Type
+              <input
+                type="text"
+                name="type"
+                value={form.type}
+                onChange={handleChange}
+                required
+                className="add-device-input"
+                autoComplete="off"
+                placeholder="Physical or Virtual"
+              />
             </label>
           </div>
           <div className="add-device-field">
@@ -145,20 +161,7 @@ function AddDevices() {
               />
             </label>
           </div>
-          <div className="add-device-field">
-            <label>
-              Component Name
-              <input
-                type="text"
-                name="componentName"
-                value={form.componentName}
-                onChange={handleChange}
-                required
-                className="add-device-input"
-                autoComplete="off"
-              />
-            </label>
-          </div>
+         
           {error && (
             <div className="add-device-error">{error}</div>
           )}
