@@ -5,7 +5,7 @@ function DeviceDetails() {
   const [devices, setDevices] = useState([]);
 
   useEffect(() => {
-    fetch('/network_devices.json')
+    fetch('/nwdevices.json')
       .then(res => res.json())
       .then(data => setDevices(data));
   }, []);

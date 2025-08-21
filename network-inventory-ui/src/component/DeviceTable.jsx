@@ -7,6 +7,8 @@ function DeviceTable({ devices }) {
       <thead>
         <tr>
           <th>Device Name</th>
+          <th>Serial Number</th>
+          <th>Type</th>
           <th>IP Address</th>
           <th>Location</th>
           <th>Status</th>
@@ -15,8 +17,10 @@ function DeviceTable({ devices }) {
       <tbody>
         {devices.map((device, index) => (
           <tr key={index}>
-            <td>{device.device_name}</td>
-            <td>{device.ip_address}</td>
+            <td>{device.deviceName}</td>
+            <td>{device.serialNumber}</td>
+            <td>{device.type}</td>
+                <td>{device.ipAddress}</td>
             <td>{device.location}</td>
             <td>{device.status}</td>
           </tr>
