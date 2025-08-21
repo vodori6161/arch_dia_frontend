@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import "./AddDevices.css"; // Add this line for external CSS
+import "./AddDevices.css"; 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
 
 const isValidIPv4 = (ip) =>
   /^(\d{1,3}\.){3}\d{1,3}$/.test(ip) &&
@@ -17,6 +18,8 @@ function AddDevices() {
     type: "",
     ipAddress: "",
     location: "",
+    manufacturer: "", // Added
+    componentName: "", // Added
   });
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -36,13 +39,14 @@ function AddDevices() {
     }
     // TODO: Submit form data to backend
     toast.success("Device added successfully!");
-
     setForm({
       deviceName: "",
       serialNumber: "",
       type: "",
       ipAddress: "",
       location: "",
+      manufacturer: "", // Added
+      componentName: "", // Added
     });
   };
 
@@ -127,6 +131,34 @@ function AddDevices() {
               />
             </label>
           </div>
+          <div className="add-device-field">
+            <label>
+              Manufacturer
+              <input
+                type="text"
+                name="manufacturer"
+                value={form.manufacturer}
+                onChange={handleChange}
+                required
+                className="add-device-input"
+                autoComplete="off"
+              />
+            </label>
+          </div>
+          <div className="add-device-field">
+            <label>
+              Component Name
+              <input
+                type="text"
+                name="componentName"
+                value={form.componentName}
+                onChange={handleChange}
+                required
+                className="add-device-input"
+                autoComplete="off"
+              />
+            </label>
+          </div>
           {error && (
             <div className="add-device-error">{error}</div>
           )}
@@ -140,8 +172,7 @@ function AddDevices() {
           </button>
         </form>
       </div>
-      <ToastContainer position="top-center" autoClose={3000} />
-
+       <ToastContainer position="top-center" autoClose={3000} />
     </div>
   );
 }
