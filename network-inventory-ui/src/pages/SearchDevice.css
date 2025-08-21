@@ -1,0 +1,35 @@
+.search-device-form {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #f4f4f8;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.search-device-form h2 {
+  margin-bottom: 20px;
+}
+
+.search-device-form input {
+  width: 80%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.search-device-form button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #1e1e2f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.search-device-form button:hover {
+  background-color: #2f2f4f;
+}
