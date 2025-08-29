@@ -1,29 +1,91 @@
+import AdminLogin from './pages/AdminLogin';
+import UserLogin from './pages/UserLogin';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Sidebar from './component/Sidebar';
+
 import NetworkStructure from './pages/NetworkStructure';
 import AddDevices from './pages/AddDevices';
 import DeviceDetails from './pages/DeviceDetails';
 import Home from './pages/Home';
 import './App.css';
 import SearchDevice from './pages/SearchDevice';
+import UpdateDevice from './pages/UpdateDevice';
 import Footer from './component/Footer';
+import DeleteDevice from './pages/DeleteDevice';
+import RecycledDevices from './pages/RecycledDevices';
+import Dashboard from './component/Dashboard';
+
 function App() {
   return (
     <Router>
-      <div className="app">
-        <Sidebar />
-        <main className="main-content">
-          <Routes>
-               <Route path="/" element={<Home />} />
-            <Route path="/network-structure" element={<NetworkStructure />} />
-            <Route path="/add-devices" element={<AddDevices />} />
-            <Route path="/device-details" element={<DeviceDetails />} />
-            <Route path = "/search-device" element={<SearchDevice/>}/>
-          </Routes>
-        </main>
-        <Footer/>
-      </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+  <Route path="/login/admin" element={<AdminLogin />} />
+  <Route path="/login/user" element={<UserLogin />} />
+        <Route
+          path="/network-structure"
+          element={
+            <Dashboard>
+              <NetworkStructure />
+              <Footer />
+            </Dashboard>
+          }
+        />
+        <Route
+          path="/add-devices"
+          element={
+            <Dashboard>
+              <AddDevices />
+              <Footer />
+            </Dashboard>
+          }
+        />
+        <Route
+          path="/device-details"
+          element={
+            <Dashboard>
+              <DeviceDetails />
+              <Footer />
+            </Dashboard>
+          }
+        />
+        <Route
+          path="/search-device"
+          element={
+            <Dashboard>
+              <SearchDevice />
+              <Footer />
+            </Dashboard>
+          }
+        />
+        <Route
+          path="/update-device"
+          element={
+            <Dashboard>
+              <UpdateDevice />
+              <Footer />
+            </Dashboard>
+          }
+        />
+        <Route
+          path="/delete-device"
+          element={
+            <Dashboard>
+              <DeleteDevice />
+              <Footer />
+            </Dashboard>
+          }
+        />
+        <Route
+          path="/recycled-device"
+          element={
+            <Dashboard>
+              <RecycledDevices />
+              <Footer />
+            </Dashboard>
+          }
+        />
+      </Routes>
     </Router>
   );
 }

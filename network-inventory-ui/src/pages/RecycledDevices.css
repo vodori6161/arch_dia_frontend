@@ -1,0 +1,118 @@
+/* RecycledDevices.css */
+.recycled-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: #f4f6f8;
+  position: relative;
+  bottom: 100px;
+}
+
+.recycled-card {
+  background: #fff;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+  border-radius: 18px;
+  padding: 36px 32px 32px 32px;
+  width: 100%;
+  max-width: 1100px;
+  position: relative;
+  animation: fadeIn 0.8s cubic-bezier(.4,0,.2,1);
+  margin-top: 40px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.recycled-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #43cea2;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.recycled-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fafbfc;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.recycled-table th,
+.recycled-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.recycled-table th {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  font-weight: 600;
+}
+
+.recycled-table tr:last-child td {
+  border-bottom: none;
+}
+
+.recycled-table td {
+  color: #444;
+  font-size: 1rem;
+}
+
+.recycled-action-btn {
+  padding: 10px 22px;
+  background: #43cea2;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(67,206,162,0.12);
+  transition: background 0.2s, transform 0.2s;
+  margin: 0 2px;
+}
+
+.recycled-action-btn:hover {
+  background: linear-gradient(90deg, #43cea2 0%, #1976d2 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.popup-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px 24px 24px 24px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+  min-width: 320px;
+  max-width: 90vw;
+  text-align: center;
+}
+.popup-modal button.recycled-action-btn {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.popup-modal button.recycled-action-btn:last-child {
+  background: #888;
+  color: #fff;
+  margin-bottom: 0;
+}

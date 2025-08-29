@@ -1,14 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import DeviceTable from '../component/DeviceTable';
+import { listofDevices } from '../service/api';
+
 
 function DeviceDetails() {
   const [devices, setDevices] = useState([]);
 
   useEffect(() => {
-    fetch('/nwdevices.json')
-      .then(res => res.json())
-      .then(data => setDevices(data));
+
+    const fetchDevices = async () => {
+          const data = await listofDevices();
+          setDevices(data);
+    };
+
+    fetchDevices();
   }, []);
+
+  
 
   return (
     <div>

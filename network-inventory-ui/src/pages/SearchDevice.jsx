@@ -1,19 +1,55 @@
 import React, { useState } from 'react';
 import './SearchDevice.css';
+import { searchDevice } from '../service/api';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function SearchDevice() {
   const [ipAddress, setIpAddress] = useState('');
+  const [device, setDevice] = useState(null);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Searching for device with IP:', ipAddress);
-    // You can add logic here later
+
+    try {
+      const result = await searchDevice(ipAddress);
+      console.log('Search result:', result); // Debugging
+
+      // Validate: must have required fields
+      if (
+        result &&
+        Object.keys(result).length > 0 &&
+        result.deviceName &&
+        result.ipAddress
+      ) {
+        setDevice(result);
+        setError('');
+      } else {
+        throw new Error('Device not found');
+      }
+    } catch (err) {
+      setDevice(null);
+      setError('Device not found');
+      toast.error(` Device not found for IP: ${ipAddress}`, {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+    }
   };
 
   return (
-    <div className="search-device-form">
-      <h2>Search Device by IP</h2>
-      <form onSubmit={handleSubmit}>
+    <div className="search-device-container">
+      {/* Toast container always available */}
+      <ToastContainer />
+
+      <h2>🔍 Search Device by IP</h2>
+
+      <form onSubmit={handleSubmit} className="search-form">
         <input
           type="text"
           placeholder="Enter IP address"
@@ -22,6 +58,37 @@ function SearchDevice() {
         />
         <button type="submit">Search</button>
       </form>
+
+      {/* Only render table if device has valid data */}
+      {device && Object.keys(device).length > 0 && (
+        <div className="device-info">
+          <h3>📦 Device Details</h3>
+          <table className="device-table">
+            <tbody>
+              <tr>
+                <th>Name</th>
+                <td>{device.deviceName}</td>
+              </tr>
+              <tr>
+                <th>IP Address</th>
+                <td>{device.ipAddress}</td>
+              </tr>
+              <tr>
+                <th>Description</th>
+                <td>{device.description}</td>
+              </tr>
+              <tr>
+                <th>Time Up</th>
+                <td>{device.timeUp}</td>
+              </tr>
+              <tr>
+                <th>Status</th>
+                <td>{device.status}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

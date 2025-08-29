@@ -1,7 +1,88 @@
+/* Responsive scan results table */
+.scan-results-responsive {
+  margin-top: 32px;
+  margin-bottom: 20px;
+}
+
+.responsive-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.responsive-table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 8px #eee;
+  border-radius: 6px;
+  min-width: 480px;
+}
+
+.responsive-table th,
+.responsive-table td {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.responsive-table th {
+  background: #f0f0f0;
+}
+
+@media (max-width: 700px) {
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table th,
+  .responsive-table td,
+  .responsive-table tr {
+    display: block;
+  }
+  .responsive-table thead tr {
+    display: none;
+  }
+  .responsive-table tr {
+    margin-bottom: 16px;
+    border-bottom: 2px solid #eee;
+    box-shadow: 0 1px 3px #f0f0f0;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .responsive-table td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    min-height: 32px;
+    white-space: pre-line;
+    word-break: break-word;
+  }
+  .responsive-table td:before {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #888;
+    content: attr(data-label);
+  }
+  .responsive-table td:nth-child(1):before { content: "IP"; }
+  .responsive-table td:nth-child(2):before { content: "Hostname"; }
+  .responsive-table td:nth-child(3):before { content: "Description"; }
+  .responsive-table td:nth-child(4):before { content: "Uptime"; }
+  .responsive-table td:nth-child(5):before { content: "Location"; }
+}
+.add-device-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex-direction: column;
+}
 .add-device-bg {
   min-height: 100vh;
 
   display: flex;
+   flex-direction:column;
   align-items: center;
   justify-content: center;
   font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
@@ -14,6 +95,7 @@
   padding: 36px 32px 32px 32px;
   width: 100%;
   max-width: 420px;
+  bottom: 20px;
   position: relative;
   animation: fadeIn 0.8s cubic-bezier(.4,0,.2,1);
 }

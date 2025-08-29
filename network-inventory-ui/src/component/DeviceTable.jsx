@@ -7,10 +7,9 @@ function DeviceTable({ devices }) {
       <thead>
         <tr>
           <th>Device Name</th>
-          <th>Serial Number</th>
-          <th>Type</th>
+          <th>Description</th>
+          <th>Time Up</th>
           <th>IP Address</th>
-          <th>Location</th>
           <th>Status</th>
         </tr>
       </thead>
@@ -18,10 +17,9 @@ function DeviceTable({ devices }) {
         {devices.map((device, index) => (
           <tr key={index}>
             <td>{device.deviceName}</td>
-            <td>{device.serialNumber}</td>
-            <td>{device.type}</td>
+            <td>{device.description}</td>
+            <td>{device.timeUp}</td>
                 <td>{device.ipAddress}</td>
-            <td>{device.location}</td>
             <td>{device.status}</td>
           </tr>
         ))}
