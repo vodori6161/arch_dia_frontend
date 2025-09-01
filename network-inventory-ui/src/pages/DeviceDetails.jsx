@@ -20,7 +20,7 @@ function DeviceDetails() {
 
   return (
     <div>
-      <h1>Device Details</h1>
+      <h1 style={{ textAlign: 'center', marginBottom: '24px' }}>Device Details</h1>
       <DeviceTable devices={devices}/>
     </div>
   );

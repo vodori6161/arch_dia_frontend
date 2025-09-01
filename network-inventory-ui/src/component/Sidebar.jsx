@@ -42,8 +42,16 @@ function Sidebar() {
             Search Device
           </Link>
         </li>
-        {/* Admin-only features */}
-        {role === 'admin' && <>
+        {/* Admin and Network Admin features */}
+        {(role === 'admin' || role === 'networkadmin') && <>
+          {role === 'networkadmin' && (
+            <li>
+              <Link to="/add-admin">
+                <FaPlusCircle className="sidebar-icon" />
+                Add Admin
+              </Link>
+            </li>
+          )}
           <li>
             <Link to="/add-devices">
               <FaPlusCircle className="sidebar-icon" />

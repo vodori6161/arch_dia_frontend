@@ -1,3 +1,4 @@
+
 //Backend Url
 const API_URL = "http://localhost:9000";
 //SNMP url
@@ -178,6 +179,34 @@ export async function getDeviceInfo(ip) {
     });
     if (!response.ok) {
         console.log("Error fetching device info");
+    }
+    return response.json();
+}
+
+// Network Admin login
+export async function loginNetworkAdmin(networkAdminDto) {
+    const response = await fetch(`http://localhost:9000/networkadmin`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(networkAdminDto)
+    });
+    if (!response.ok) {
+        console.log("Error logging in network admin");
+    }
+    return response.json();
+}
+
+
+// Add Admin
+export async function addAdmin(adminUserDto) {
+    const response = await fetch(`${API_URL}/add-admin`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(adminUserDto)
+    });
+    if (!response.ok) {
+        console.log("Error adding admin");
     }
     return response.json();
 }

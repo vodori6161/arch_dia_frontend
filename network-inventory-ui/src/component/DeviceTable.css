@@ -1,27 +1,78 @@
+/* Responsive container */
+.device-table-wrapper {
+  padding: 24px;
+  overflow-x: auto;
+}
+
+/* Table styling */
 .device-table {
   width: 100%;
+  min-width: 600px;
   border-collapse: collapse;
-  background-color: white;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-size: 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* Header cells - dark professional look */
+.device-table th {
+  background-color: #1a1a1a; /* Dark charcoal */
+  color: #ffffff;
+  padding: 16px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid #333;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Header hover effect */
+.device-table th:hover {
+  background-color: #2a2a2a;
+  color: #b3e5fc;
+}
+
+/* Body cells */
+.device-table td {
+  padding: 14px 20px;
+  border: 1px solid #e0e0e0;
+  text-align: left;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Zebra striping */
+.device-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Hover effect on rows */
+.device-table tr:hover {
+  background-color: #f0f4f8;
+  transform: scale(1.005);
   cursor: pointer;
 }
 
-.device-table th,
-.device-table td {
-  padding: 12px 15px;
-  border: 1px solid #ddd;
-  text-align: left;
+/* Optional: Active row click effect */
+.device-table tr:active {
+  background-color: #d0ebff;
+  transform: scale(0.998);
 }
 
-.device-table th {
-  background-color: #0077b6;
-  color: white;
-}
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .device-table {
+    font-size: 0.95rem;
+    min-width: 100%;
+  }
 
-.device-table tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-.device-table tr:hover {
-  background-color: #e0f7fa;
+  .device-table th,
+  .device-table td {
+    padding: 12px 14px;
+  }
 }

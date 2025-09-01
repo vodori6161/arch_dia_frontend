@@ -1,11 +1,23 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./AddDevices.css"; 
-import { addDevice } from '../service/api';
+import { addDevice, listofDevices, updateDevice } from '../service/api';
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-
+function AddDevices() {
+  const [allDevices, setAllDevices] = useState([]);
+  useEffect(() => {
+    const fetchDevices = async () => {
+      try {
+        const data = await listofDevices();
+        setAllDevices(data);
+      } catch (err) {
+        // Optionally handle error
+      }
+    };
+    fetchDevices();
+  }, []);
 const isValidIPv4 = (ip) =>
   /^(\d{1,3}\.){3}\d{1,3}$/.test(ip) &&
   ip.split(".").every((octet) => Number(octet) >= 0 && Number(octet) <= 255);
@@ -13,7 +25,6 @@ const isValidIPv4 = (ip) =>
 const isValidIPv6 = (ip) =>
   /^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$/.test(ip);
 
-function AddDevices() {
   const [form, setForm] = useState({
     deviceName: "",
     description: "",
@@ -23,7 +34,7 @@ function AddDevices() {
   });
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
-  const [cidr, setCidr] = useState("");
+  const [cidr, setCidr] = useState("192.168.1.0/24");
   const [scanResults, setScanResults] = useState(null);
   const [scanLoading, setScanLoading] = useState(false);
   const [scanError, setScanError] = useState("");
@@ -67,8 +78,22 @@ function AddDevices() {
     setScanLoading(true);
     try {
       const response = await axios.post("http://localhost:4000/alldevices", { cidr });
-      console.log(response.data);
       setScanResults(response.data);
+
+      // After scan, update status of non-responding devices
+      if (response.data && Array.isArray(response.data.responders) && Array.isArray(response.data.nonResponders)) {
+        const respondersSet = new Set(response.data.responders.map(d => d.ip));
+        // For each device in allDevices, if not in responders, set status offline
+        for (const device of allDevices) {
+          if (!respondersSet.has(device.ipAddress) && device.status !== 'offline') {
+            try {
+              await updateDevice(device.ipAddress, { ...device, status: 'offline' });
+            } catch (err) {
+              // Optionally handle error
+            }
+          }
+        }
+      }
     } catch (err) {
       setScanError((err.response && err.response.data && err.response.data.error) || err.message || "Scan failed");
     } finally {
@@ -80,21 +105,64 @@ function AddDevices() {
     <>
 
      {/* Scan section */}
-        <div style={{ marginBottom: 20, position: 'relative', left:"34%", top:"20px" }}>
-          <label>
-            CIDR to Scan:{" "}
-            <input
-              type="text"
-              value={cidr}
-              onChange={e => setCidr(e.target.value)}
-              placeholder="e.g. 192.168.1.0/24"
-              style={{ marginRight: 8 , padding:"10px", width:"250px", border:"1px solid #ccc", borderRadius:"4px"}}
-            />
+        <div style={{
+          margin: '32px auto 28px auto',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#f8fafc',
+          border: '1.5px solid #e3e8ee',
+          borderRadius: 12,
+          boxShadow: '0 2px 12px 0 rgba(25, 118, 210, 0.07)',
+          padding: '22px 32px',
+          maxWidth: 520,
+          gap: 18
+        }}>
+          <label style={{ fontWeight: 500, color: '#1976d2', fontSize: 17, marginRight: 16 }}>
+            CIDR Scan:
           </label>
-          <button type="button" onClick={handleScan} style={{ marginRight: 8, padding:"13px", width:"100px", border:"none", borderRadius:"4px", backgroundColor:"#ff4800ff", color:"#fff", cursor:"pointer" }}>
-            {scanLoading ? "Scanning..." : "Scan"}
+          <input
+            type="text"
+            value={cidr}
+            onChange={e => setCidr(e.target.value)}
+            placeholder="e.g. 192.168.1.0/24"
+            style={{
+              marginRight: 16,
+              padding: '11px 16px',
+              width: 220,
+              border: '1.5px solid #b0bec5',
+              borderRadius: 7,
+              fontSize: 15,
+              background: '#fff',
+              color: '#222',
+              outline: 'none',
+              transition: 'border 0.2s',
+            }}
+          />
+          <button
+            type="button"
+            onClick={handleScan}
+            style={{
+              padding: '11px 0',
+              width: 110,
+              border: 'none',
+              borderRadius: 7,
+              backgroundColor: scanLoading ? '#b0bec5' : '#1976d2',
+              color: '#fff',
+              fontWeight: 600,
+              fontSize: 15,
+              cursor: scanLoading ? 'not-allowed' : 'pointer',
+              boxShadow: '0 1px 4px rgba(25,118,210,0.10)',
+              transition: 'background 0.18s, transform 0.18s',
+              letterSpacing: 0.5,
+            }}
+            disabled={scanLoading}
+          >
+            {scanLoading ? 'Scanning...' : 'Scan'}
           </button>
-          {scanError && <span style={{ color: 'red', marginLeft: 8 }}>{scanError}</span>}
+          {scanError && (
+            <span style={{ color: '#d32f2f', marginLeft: 18, fontWeight: 500, fontSize: 15 }}>{scanError}</span>
+          )}
         </div>
     <div className="add-device-bg">
 
