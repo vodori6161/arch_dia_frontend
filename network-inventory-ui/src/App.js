@@ -1,6 +1,4 @@
-import AdminLogin from './pages/AdminLogin';
-import UserLogin from './pages/UserLogin';
-import NetworkAdminLogin from './pages/NetworkAdminLogin';
+import Login from './pages/Login';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -22,9 +20,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-  <Route path="/login/admin" element={<AdminLogin />} />
-  <Route path="/login/user" element={<UserLogin />} />
-  <Route path="/login/networkadmin" element={<NetworkAdminLogin />} />
+  <Route path="/login" element={<Login />} />
         <Route
           path="/network-structure"
           element={

@@ -100,7 +100,7 @@ function UpdateDevice() {
             </div>
             <div className="add-device-field">
               <label>
-                Time Up
+                 Up Time
                 <input
                   type="text"
                   name="timeUp"
@@ -111,6 +111,7 @@ function UpdateDevice() {
                 />
               </label>
             </div>
+           
             <div className="add-device-field">
               <label>
                 IP Address
@@ -133,6 +134,20 @@ function UpdateDevice() {
                   type="text"
                   name="status"
                   value={device.status || ''}
+                  onChange={handleChange}
+                  className="add-device-input"
+                  required
+                />
+              </label>
+            </div>
+
+             <div className="add-device-field">
+              <label>
+                Location
+                <input
+                  type="text"
+                  name="location"
+                  value={device.location || ''}
                   onChange={handleChange}
                   className="add-device-input"
                   required

@@ -210,3 +210,14 @@ export async function addAdmin(adminUserDto) {
     }
     return response.json();
 }
+
+export async function restoreDeviceByIp(ipAddress) {
+    const response = await fetch(`${API_URL}/restore-device/${ipAddress}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" }
+    });
+    if (!response.ok) {
+        console.log("Error restoring device by IP");
+    }
+    return response.json();
+}

@@ -252,18 +252,19 @@ body {
    Add Device Form
 ========================= */
 .add-device-bg {
-  min-height: 100vh;
+  /*min-height: 100vh;*/
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
 }
 
 .add-device-card {
   background: rgba(255,255,255,0.95);
   box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
   border-radius: 18px;
-  padding: 36px 32px 32px;
+  padding: 32px 32px 32px;
   width: 100%;
   max-width: 420px;
   animation: fadeIn 0.8s cubic-bezier(.4,0,.2,1);

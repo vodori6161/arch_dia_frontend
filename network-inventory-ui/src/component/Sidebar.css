@@ -1,42 +1,85 @@
+/* Sidebar container */
 .sidebar {
-  width: 220px;
-  background-color: #1e1e2f;
-  color: white;
-  padding: 20px;
-  height: 200vh;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+  width: 240px;
+  background: linear-gradient(180deg, #1e1e2f, #252542);
+  color: #fff;
+  padding: 24px 20px;
+  height: 170vh;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.25);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Title */
 .sidebar-title {
-  font-size: 1.4rem;
-  margin-bottom: 20px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 28px;
   text-align: center;
+  letter-spacing: 0.5px;
+  color: #f5f5f5;
 }
 
+/* List styling */
 .sidebar-list {
   list-style: none;
   padding: 0;
+  margin: 0;
+  flex-grow: 1;
 }
 
+/* List items */
 .sidebar-list li {
-  margin: 15px 0;
+  margin: 10px 0;
 }
 
-.sidebar-list a {
+/* Links */
+.sidebar-list a,
+.sidebar-list button {
   display: flex;
   align-items: center;
   text-decoration: none;
-  color: white;
-  padding: 10px;
-  border-radius: 6px;
-  transition: background-color 0.3s ease;
+  color: #e0e0e0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
 }
 
-.sidebar-list a:hover {
-  background-color: #2f2f4f;
+/* Hover effect */
+.sidebar-list a:hover,
+.sidebar-list button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transform: translateX(4px);
 }
 
+/* Active link style (optional if using NavLink) */
+.sidebar-list a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Icons */
 .sidebar-icon {
-  margin-right: 10px;
+  margin-right: 12px;
   font-size: 1.2rem;
+  color: #90caf9;
+  transition: color 0.3s ease;
+}
+
+.sidebar-list a:hover .sidebar-icon,
+.sidebar-list button:hover .sidebar-icon {
+  color: #ffffff;
+}
+
+/* Logout button spacing */
+.sidebar-list li:last-child {
+  margin-top: auto;
 }

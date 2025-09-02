@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './RecycledDevices.css';
-import { recycledDevice, addDevice } from '../service/api';
+import { recycledDevice, addDevice, restoreDeviceByIp } from '../service/api';
 
 function RecycledDevices() {
   const [devices, setDevices] = useState([]);
@@ -33,6 +33,7 @@ function RecycledDevices() {
   const handleRestoreConfirm = async () => {
     try {
       await addDevice(restoreDevice);
+      await restoreDeviceByIp(restoreDevice.ipAddress);
       toast.success('Device restored successfully!');
       setDevices(devices.filter(d => d.deviceId !== restoreId));
       setRestoreId(null);
@@ -63,7 +64,7 @@ function RecycledDevices() {
               <tr>
                 <th>Device Name</th>
                 <th>Description</th>
-                <th>Time Up</th>
+                <th>Up Time</th>
                 <th>IP Address</th>
                 <th>Status</th>
                 <th>Action</th>

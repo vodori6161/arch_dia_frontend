@@ -30,7 +30,8 @@ const isValidIPv6 = (ip) =>
     description: "",
     timeUp: "",
     ipAddress: "",
-    status: ""
+    status: "",
+    location:""
   });
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -60,7 +61,8 @@ const isValidIPv6 = (ip) =>
         description:"",
         timeUp:"",
         ipAddress: "",
-        status:""
+        status:"",
+        location:""
       });
     } catch (err) {
       setError("Failed to add device!");
@@ -187,40 +189,62 @@ const isValidIPv6 = (ip) =>
                           <th>Hostname</th>
                           <th>Description</th>
                           <th>Uptime</th>
+                          <th>Location</th>
                           <th>Add</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {scanResults.responders.map((device, idx) => (
-                          <tr key={idx}>
-                            <td>{device.ip}</td>
-                            <td>{device.hostname}</td>
-                            <td style={{ maxWidth: 300, whiteSpace: 'pre-line', wordBreak: 'break-word' }}>{device.description}</td>
-                            <td>{device.uptime}</td>
-                            <td>
-                              <button
-                                type="button"
-                                style={{ padding: '4px 10px', borderRadius: 6, background: '#43cea2', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 500 }}
-                                onClick={async () => {
-                                  try {
-                                    await addDevice({
-                                      deviceName: device.hostname || '',
-                                      description: device.description || '',
-                                      timeUp: device.uptime || '',
-                                      ipAddress: device.ip,
-                                      status: 'online'
-                                    });
-                                    toast.success(`Device ${device.hostname || device.ip} added!`);
-                                  } catch (err) {
-                                    toast.error(`Failed to add device: ${device.hostname || device.ip}`);
-                                  }
-                                }}
-                              >
-                                Add
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {scanResults.responders.map((device, idx) => {
+                          // Track location input for each device
+                          if (!device._locationInput && typeof device.location !== 'undefined') {
+                            device._locationInput = device.location;
+                          }
+                          return (
+                            <tr key={idx}>
+                              <td>{device.ip}</td>
+                              <td>{device.hostname}</td>
+                              <td style={{ maxWidth: 300, whiteSpace: 'pre-line', wordBreak: 'break-word' }}>{device.description}</td>
+                              <td>{device.uptime}</td>
+                              <td>
+                                <input
+                                  type="text"
+                                  value={device.location || ""}
+                                  placeholder="Enter location"
+                                  style={{ width: 120, padding: '4px 8px', borderRadius: 5, border: '1px solid #b0bec5', fontSize: 14 }}
+                                  onChange={e => {
+                                    // Update the location input for this device
+                                    device._locationInput = e.target.value;
+                                    // Force re-render
+                                    setScanResults({ ...scanResults });
+                                  }}
+                                />
+                              </td>
+                              <td>
+                                <button
+                                  type="button"
+                                  style={{ padding: '4px 10px', borderRadius: 6, background: '#43cea2', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 500 }}
+                                  onClick={async () => {
+                                    try {
+                                      await addDevice({
+                                        deviceName: device.hostname || '',
+                                        description: device.description || '',
+                                        timeUp: device.uptime || '',
+                                        ipAddress: device.ip,
+                                        status: 'online',
+                                        location: typeof device._locationInput !== 'undefined' ? device._locationInput : (device.location || '')
+                                      });
+                                      toast.success(`Device ${device.hostname || device.ip} added!`);
+                                    } catch (err) {
+                                      toast.error(`Failed to add device: ${device.hostname || device.ip}`);
+                                    }
+                                  }}
+                                >
+                                  Add
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
@@ -279,7 +303,7 @@ const isValidIPv6 = (ip) =>
           </div>
           <div className="add-device-field">
             <label>
-               Time Up
+                Up Time
                <input
                 type="text"
                 name="timeUp"
@@ -315,6 +339,21 @@ const isValidIPv6 = (ip) =>
                 type="text"
                 name="status"
                 value={form.status}
+                onChange={handleChange}
+                required
+                className="add-device-input"
+                autoComplete="off"
+              />
+            </label>
+          </div>
+
+            <div className="add-device-field">
+            <label>
+              Location
+              <input
+                type="text"
+                name="location"
+                value={form.location}
                 onChange={handleChange}
                 required
                 className="add-device-input"

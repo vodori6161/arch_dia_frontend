@@ -1,69 +1,87 @@
-
+/* Background */
 .login-bg {
-  min-height: 100vh;
+  background-color: #f2f2f2;
+  height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: #f5f6fa;
+  align-items: center;
 }
 
+/* Card */
 .login-card {
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 36px 28px 28px 28px;
-  min-width: 320px;
-  max-width: 370px;
-  text-align: center;
+  background: white;
+  padding: 40px;
+  width: 450px; /* Increased width */
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: stretch;
 }
 
+/* Logo */
+.login-logo {
+  width: 80px;
+  margin: 0 auto 20px auto;
+}
+
+/* Title */
 .login-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #222;
-  margin-bottom: 8px;
-  letter-spacing: 0.5px;
-}
-
-.login-input {
-  padding: 10px 10px;
-  border-radius: 5px;
-  border: 1px solid #d1d5db;
-  font-size: 1rem;
-  margin-bottom: 2px;
-  outline: none;
-  background: #fafbfc;
-  transition: border 0.2s;
-}
-
-.login-input:focus {
-  border: 1.5px solid #1976d2;
-}
-
-.login-btn {
-  padding: 10px 0;
-  background: #1976d2;
-  color: #fff;
-  font-size: 1rem;
+  font-size: 26px;
   font-weight: 500;
+  margin-bottom: 20px;
+  color: #000;
+  text-align: center;
+}
+
+/* Inputs */
+.login-input {
+  width: 90%;
+  padding: 10px 10px 10px 35px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  top: 35%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+/* Role select */
+.login-role-select {
+  margin-bottom: 0px;
+  font-size: 14px;
+  color: #333;
+  width: 476px;
+}
+
+/* Error */
+.login-error {
+  color: red;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* Button */
+.login-btn {
+  background-color: #0067b8;
+  color: white;
+  padding: 12px;
   border: none;
-  border-radius: 5px;
+  border-radius: 4px;
+  font-size: 15px;
   cursor: pointer;
-  box-shadow: none;
-  transition: background 0.2s;
-  letter-spacing: 0.2px;
 }
 
 .login-btn:hover {
-  background: #145ea8;
-}
-
-.login-error {
-  color: #b71c1c;
-  font-size: 0.95rem;
-  margin-bottom: 2px;
-  margin-top: -8px;
+  background-color: #005a9e;
 }
