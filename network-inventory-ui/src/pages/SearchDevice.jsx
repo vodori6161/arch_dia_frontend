@@ -82,6 +82,10 @@ function SearchDevice() {
                 <td>{device.timeUp}</td>
               </tr>
               <tr>
+                <th>Location</th>
+                <td>{device.location}</td>
+              </tr>
+              <tr>
                 <th>Status</th>
                 <td>{device.status}</td>
               </tr>
