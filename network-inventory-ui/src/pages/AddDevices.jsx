@@ -53,19 +53,29 @@ const isValidIPv6 = (ip) =>
       setError("Please enter a valid IPv4 or IPv6 address.");
       return;
     }
+    // Check for duplicate IP in allDevices
+    if (allDevices.some(device => device.ipAddress === ipAddress)) {
+      setError(`Device with IP ${ipAddress} already exists.`);
+      return;
+    }
     try {
       await addDevice(form);
       toast.success("Device added successfully!");
       setForm({
         deviceName: "",
-        description:"",
-        timeUp:"",
+        description: "",
+        timeUp: "",
         ipAddress: "",
-        status:"",
-        location:""
+        status: "",
+        location: ""
       });
     } catch (err) {
-      setError("Failed to add device!");
+      // If backend returns duplicate error, show it
+      if (err.response && err.response.data && typeof err.response.data === 'string' && err.response.data.includes('already exists')) {
+        setError(err.response.data);
+      } else {
+        setError("Failed to add device!");
+      }
     }
   };
 
@@ -224,6 +234,11 @@ const isValidIPv6 = (ip) =>
                                   type="button"
                                   style={{ padding: '4px 10px', borderRadius: 6, background: '#43cea2', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 500 }}
                                   onClick={async () => {
+                                    // Check for duplicate before adding
+                                    if (allDevices.some(d => d.ipAddress === device.ip)) {
+                                      toast.info(`Device with IP ${device.ip} already exists.`);
+                                      return;
+                                    }
                                     try {
                                       await addDevice({
                                         deviceName: device.hostname || '',
@@ -235,7 +250,11 @@ const isValidIPv6 = (ip) =>
                                       });
                                       toast.success(`Device ${device.hostname || device.ip} added!`);
                                     } catch (err) {
-                                      toast.error(`Failed to add device: ${device.hostname || device.ip}`);
+                                      if (err.response && err.response.data && typeof err.response.data === 'string' && err.response.data.includes('already exists')) {
+                                        toast.info(err.response.data);
+                                      } else {
+                                        toast.error(`Failed to add device: ${device.hostname || device.ip}`);
+                                      }
                                     }
                                   }}
                                 >
