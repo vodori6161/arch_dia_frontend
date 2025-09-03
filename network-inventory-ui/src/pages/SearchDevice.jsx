@@ -42,6 +42,15 @@ function SearchDevice() {
     }
   };
 
+  // Helper to convert ms to hours and minutes
+  const formatUptime = (ms) => {
+    if (!ms || isNaN(ms)) return '-';
+    const totalMinutes = Math.floor(ms / 60000);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    return `${hours}h ${minutes}m`;
+  };
+
   return (
     <div className="search-device-container">
       {/* Toast container always available */}
@@ -79,7 +88,7 @@ function SearchDevice() {
               </tr>
               <tr>
                 <th>Time Up</th>
-                <td>{device.timeUp}</td>
+                <td>{formatUptime(device.timeUp)}</td>
               </tr>
               <tr>
                 <th>Status</th>
