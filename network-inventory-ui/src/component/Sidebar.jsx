@@ -1,13 +1,18 @@
-
-import { useNavigate } from 'react-router-dom';
-import { FaSignOutAlt } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
-import {  FaNetworkWired, FaPlusCircle, FaServer, FaSearch, FaTrashAlt, FaRecycle } from 'react-icons/fa';
-import {useRole} from '../context/RoleContext'
-       
+// src/component/Sidebar.jsx
+import { useNavigate, NavLink } from 'react-router-dom';
+import {
+  FaSignOutAlt,
+  FaNetworkWired,
+  FaPlusCircle,
+  FaServer,
+  FaSearch,
+  FaTrashAlt,
+  FaRecycle,
+  FaGlobe,
+} from 'react-icons/fa';
+import { useRole } from '../context/RoleContext';
 import { logout } from '../service/api';
 import './Sidebar.css';
-
 
 function Sidebar() {
   const navigate = useNavigate();
@@ -16,7 +21,9 @@ function Sidebar() {
   const handleLogout = async () => {
     try {
       await logout();
-    } catch (e) {}
+    } catch (e) {
+      console.error('Logout failed:', e);
+    }
     navigate('/');
   };
 
@@ -25,60 +32,110 @@ function Sidebar() {
       <h2 className="sidebar-title">🌐 Network Dashboard</h2>
       <ul className="sidebar-list">
         <li>
-          <Link to="/network-structure">
+          <NavLink
+            to="/network-structure"
+            className={({ isActive }) => (isActive ? 'active' : '')}
+          >
             <FaNetworkWired className="sidebar-icon" />
             Network Structure
-          </Link>
+          </NavLink>
         </li>
         <li>
-          <Link to="/device-details">
+          <NavLink
+            to="/device-details"
+            className={({ isActive }) => (isActive ? 'active' : '')}
+          >
             <FaServer className="sidebar-icon" />
             Device Details
-          </Link>
+          </NavLink>
         </li>
         <li>
-          <Link to="/search-device">
+          <NavLink
+            to="/search-device"
+            className={({ isActive }) => (isActive ? 'active' : '')}
+          >
             <FaSearch className="sidebar-icon" />
             Search Device
-          </Link>
+          </NavLink>
         </li>
-        {/* Admin and Network Admin features */}
-        {(role === 'admin' || role === 'networkadmin') && <>
-          {role === 'networkadmin' && (
-            <li>
-              <Link to="/add-admin">
-                <FaPlusCircle className="sidebar-icon" />
-                Add Admin
-              </Link>
-            </li>
-          )}
-          <li>
-            <Link to="/add-devices">
-              <FaPlusCircle className="sidebar-icon" />
-              Add Devices
-            </Link>
-          </li>
-          <li>
-            <Link to="/update-device">
-              <FaServer className="sidebar-icon" />
-              Update Device
-            </Link>
-          </li>
-          <li>
-            <Link to="/delete-device">
-              <FaTrashAlt className="sidebar-icon" />
-              Delete Device
-            </Link>
-          </li>
-          <li>
-            <Link to="/recycled-device">
-              <FaRecycle className="sidebar-icon" />
-              Recycled Devices
-            </Link>
-          </li>
-        </>}
         <li>
-          <button onClick={handleLogout} style={{background:'none',border:'none',color:'white',display:'flex',alignItems:'center',cursor:'pointer',padding:'10px',borderRadius:'6px',width:'100%'}}>
+          <NavLink
+            to="/device-map"
+            className={({ isActive }) => (isActive ? 'active' : '')}
+          >
+            <FaGlobe className="sidebar-icon" />
+            Device Map
+          </NavLink>
+        </li>
+
+        {/* Admin and Network Admin features */}
+        {(role === 'admin' || role === 'networkadmin') && (
+          <>
+            {role === 'networkadmin' && (
+              <li>
+                <NavLink
+                  to="/add-admin"
+                  className={({ isActive }) => (isActive ? 'active' : '')}
+                >
+                  <FaPlusCircle className="sidebar-icon" />
+                  Add Admin
+                </NavLink>
+              </li>
+            )}
+            <li>
+              <NavLink
+                to="/add-devices"
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                <FaPlusCircle className="sidebar-icon" />
+                Add Devices
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/update-device"
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                <FaServer className="sidebar-icon" />
+                Update Device
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/delete-device"
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                <FaTrashAlt className="sidebar-icon" />
+                Delete Device
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/recycled-device"
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                <FaRecycle className="sidebar-icon" />
+                Recycled Devices
+              </NavLink>
+            </li>
+          </>
+        )}
+
+        <li>
+          <button
+            onClick={handleLogout}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: 'white',
+              display: 'flex',
+              alignItems: 'center',
+              cursor: 'pointer',
+              padding: '10px',
+              borderRadius: '6px',
+              width: '100%',
+            }}
+          >
             <FaSignOutAlt className="sidebar-icon" /> Logout
           </button>
         </li>
