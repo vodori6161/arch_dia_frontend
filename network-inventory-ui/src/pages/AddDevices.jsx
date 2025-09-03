@@ -82,6 +82,25 @@ const isValidIPv6 = (ip) =>
       const response = await axios.post("http://localhost:4000/alldevices", { cidr });
       setScanResults(response.data);
 
+      // After scan, update status of responding devices
+      if (
+        response.data &&
+        Array.isArray(response.data.responders)
+      ) {
+        const respondersSet = new Set(response.data.responders.map(d => d.ip));
+
+        for (const device of allDevices) {
+          if (respondersSet.has(device.ipAddress) && device.status !== 'online') {
+            try {
+              await updateDevice(device.ipAddress, { ...device, status: 'online' });
+            } catch (err) {
+              // Optionally handle error
+              console.error(`Failed to update ${device.ipAddress}:`, err);
+            }
+          }
+        }
+      }
+
       // After scan, update status of non-responding devices
       if (response.data && Array.isArray(response.data.responders) && Array.isArray(response.data.nonResponders)) {
         const respondersSet = new Set(response.data.responders.map(d => d.ip));
