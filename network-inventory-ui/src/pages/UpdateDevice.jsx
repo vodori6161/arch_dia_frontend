@@ -130,14 +130,17 @@ function UpdateDevice() {
             <div className="add-device-field">
               <label>
                 Status
-                <input
-                  type="text"
+                <select
                   name="status"
                   value={device.status || ''}
                   onChange={handleChange}
-                  className="add-device-input"
                   required
-                />
+                  className="add-device-input">
+                  <option value="">-- Select Status --</option>
+                  <option value="Online">Online</option>
+                  <option value="Offline">Offline</option>
+                  <option value="Under Maintenance">Under Maintenance</option>
+                </select>
               </label>
             </div>
 

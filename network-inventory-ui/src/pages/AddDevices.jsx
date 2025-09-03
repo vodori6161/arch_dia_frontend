@@ -90,9 +90,9 @@ const isValidIPv6 = (ip) =>
         const respondersSet = new Set(response.data.responders.map(d => d.ip));
 
         for (const device of allDevices) {
-          if (respondersSet.has(device.ipAddress) && device.status !== 'online') {
+          if (respondersSet.has(device.ipAddress) && device.status.toLowerCase() !== 'online') {
             try {
-              await updateDevice(device.ipAddress, { ...device, status: 'online' });
+              await updateDevice(device.ipAddress, { ...device, status: 'Online' });
             } catch (err) {
               // Optionally handle error
               console.error(`Failed to update ${device.ipAddress}:`, err);
@@ -106,9 +106,9 @@ const isValidIPv6 = (ip) =>
         const respondersSet = new Set(response.data.responders.map(d => d.ip));
         // For each device in allDevices, if not in responders, set status offline
         for (const device of allDevices) {
-          if (!respondersSet.has(device.ipAddress) && device.status !== 'offline') {
+          if (!respondersSet.has(device.ipAddress) && device.status.toLowerCase() !== 'offline' && device.status.toLowerCase() !== 'Under Maintainance') {
             try {
-              await updateDevice(device.ipAddress, { ...device, status: 'offline' });
+              await updateDevice(device.ipAddress, { ...device, status: 'Offline' });
             } catch (err) {
               // Optionally handle error
             }
@@ -354,15 +354,17 @@ const isValidIPv6 = (ip) =>
           <div className="add-device-field">
             <label>
               Status
-              <input
-                type="text"
+              <select
                 name="status"
                 value={form.status}
                 onChange={handleChange}
                 required
-                className="add-device-input"
-                autoComplete="off"
-              />
+                className="add-device-input">
+                <option value="">-- Select Status --</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+              </select>
             </label>
           </div>
 

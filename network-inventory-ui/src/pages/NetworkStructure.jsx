@@ -25,6 +25,8 @@ const statusColor = (status) => {
       return 'success';
     case 'offline':
       return 'error';
+    case 'under maintenance':
+      return 'warning'; 
     default:
       return 'default';
   }
@@ -123,7 +125,14 @@ const DeviceCard = ({ device }) => (
         <Grid item>
           <Avatar
             sx={{
-              bgcolor: statusColor(device.status) === 'success' ? 'green' : 'red',
+              bgcolor:
+              statusColor(device.status) === 'success'
+                ? 'green'
+                : statusColor(device.status) === 'error'
+                ? 'red'
+                : statusColor(device.status) === 'warning'
+                ? 'orange'
+                : 'grey',
               width: 40,
               height: 40
             }}
