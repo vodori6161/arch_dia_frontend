@@ -208,7 +208,7 @@ const isValidIPv6 = (ip) =>
                               <td>
                                 <input
                                   type="text"
-                                  value={device.location || ""}
+                                  value={device.location}
                                   placeholder="Enter location"
                                   style={{ width: 120, padding: '4px 8px', borderRadius: 5, border: '1px solid #b0bec5', fontSize: 14 }}
                                   onChange={e => {
