@@ -1,87 +1,185 @@
-/* Background */
 .login-bg {
-  background-color: #f2f2f2;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  background: url("/public/bg-land.png") no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Poppins', sans-serif;
+  animation: fadeIn 1s ease-in;
 }
 
-/* Card */
 .login-card {
-  background: white;
-  padding: 40px;
-  width: 450px; /* Increased width */
-  border-radius: 6px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-/* Logo */
-.login-logo {
-  width: 80px;
-  margin: 0 auto 20px auto;
-}
-
-/* Title */
-.login-title {
-  font-size: 26px;
-  font-weight: 500;
-  margin-bottom: 20px;
-  color: #000;
+  background: rgba(211, 241, 249, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 420px;
   text-align: center;
+  animation: scaleIn 0.6s ease-out;
 }
 
-/* Inputs */
-.login-input {
-  width: 90%;
-  padding: 10px 10px 10px 35px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 14px;
-  margin-bottom: 15px;
+.login-logo {
+  width: 72px;
+  margin-bottom: 20px;
+  animation: bounce 1.2s infinite alternate;
+  mix-blend-mode: multiply;
+}
+
+.login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #021839;
+  margin-bottom: 24px;
 }
 
 .input-group {
   position: relative;
+  margin-bottom: 18px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.login-input:focus {
+  border-color: #0d47a1;
+  box-shadow: 0 0 6px rgba(13, 71, 161, 0.3);
 }
 
 .input-icon {
   position: absolute;
-  top: 35%;
-  left: 10px;
+  top: 50%;
+  left: 12px;
   transform: translateY(-50%);
   color: #666;
+  font-size: 1.1rem;
 }
 
 /* Role select */
 .login-role-select {
-  margin-bottom: 0px;
-  font-size: 14px;
-  color: #333;
-  width: 476px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  margin-bottom: 18px;
 }
 
-/* Error */
+/* Error message */
 .login-error {
   color: red;
-  font-size: 13px;
+  font-size: 0.9rem;
   margin-bottom: 10px;
 }
 
-/* Button */
 .login-btn {
-  background-color: #0067b8;
-  color: white;
-  padding: 12px;
+  width: 100%;
+  padding: 14px 0;
+  background-color: #0d47a1;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
   border: none;
-  border-radius: 4px;
-  font-size: 15px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: left 0.4s ease;
+}
+
+.login-btn:hover::after {
+  left: 0;
 }
 
 .login-btn:hover {
-  background-color: #005a9e;
+  background-color: #1565c0;
+  transform: scale(1.03);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
+}
+
+/* 1) Ensure padding/borders are included in element widths */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2) Guard the card width and prevent any child overflow */
+.login-card {
+  width: min(100% - 32px, 480px);
+  overflow: hidden;               
+}
+
+/* 3) Make inputs/selects fill the card content area without overflowing */
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.login-input,
+.login-role-select {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.login-input {
+  padding: 12px 12px 12px 40px;
+}
+
+.login-role-select {
+  padding: 12px;
+  width: 100% !important;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+@media (max-width: 400px) {
+  .login-card { padding: 32px 24px; }
+  .login-title { font-size: 1.6rem; }
 }
