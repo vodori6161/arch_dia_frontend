@@ -14,6 +14,37 @@ const WORLD_CENTER = [20, 0];
 const WORLD_ZOOM = 2;
 const COUNTRY_ZOOM = 4;
 
+// Colored marker icons
+const greenIcon = new L.Icon({
+  iconUrl:
+    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
+  shadowUrl,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const redIcon = new L.Icon({
+  iconUrl:
+    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png",
+  shadowUrl,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const orangeIcon = new L.Icon({
+  iconUrl:
+    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-orange.png",
+  shadowUrl,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
 // helper to get country from lat/lng
 async function getCountryFromCoords(lat, lon) {
   try {
@@ -49,7 +80,6 @@ export default function DeviceMap() {
               lon = null;
 
             if (d.location) {
-              // Handle both "latitude: 12.97, longitude: 77.59" and "12.97 , 77.59"
               const regex1 = /latitude:\s*([\d.-]+).*longitude:\s*([\d.-]+)/i;
               const regex2 = /^\s*([\d.-]+)\s*,\s*([\d.-]+)\s*$/;
 
@@ -66,7 +96,7 @@ export default function DeviceMap() {
               }
             }
 
-            if (!isNaN(lat) && !isNaN(lon)) {
+            if (!isNaN(lat) && !isNaN(lon) && !(lat === 0 && lon === 0)) {
               const country = await getCountryFromCoords(lat, lon);
               return { ...d, latitude: lat, longitude: lon, country };
             }
@@ -144,16 +174,31 @@ export default function DeviceMap() {
     filtered.forEach((d) => {
       if (!d.latitude || !d.longitude) return;
 
-      L.marker([d.latitude, d.longitude])
+      let icon;
+      switch ((d.status || "").toLowerCase()) {
+        case "online":
+          icon = greenIcon;
+          break;
+        case "offline":
+          icon = redIcon;
+          break;
+        case "maintenance":
+          icon = orangeIcon;
+          break;
+        default:
+          icon = L.Icon.Default.prototype;
+      }
+
+      L.marker([d.latitude, d.longitude], { icon })
         .addTo(layer)
-        .bindPopup(
-          `<div style="font-size: 13px; line-height:1.3">
+        .bindPopup(`
+          <div style="font-size: 13px; line-height:1.3">
             <strong>${d.deviceName || d.device_name || "Device"}</strong><br/>
             IP: ${d.ipAddress || d.ip_address || "-"}<br/>
             Country: ${d.country || "Unknown"}<br/>
             Status: ${d.status || "-"}
-          </div>`
-        );
+          </div>
+        `);
     });
   }, [filtered]);
 
