@@ -90,6 +90,17 @@ function DeleteDevice() {
                 />
               </label>
             </div>
+            <div className="delete-device-field">
+              <label>
+                Status
+                <input
+                  type="text"
+                  value={device.status || ''}
+                  className="delete-device-input"
+                  disabled
+                />
+              </label>
+            </div>
             <button type="button" className="delete-device-btn" onClick={() => setShowConfirm(true)}>
               Delete Device
             </button>

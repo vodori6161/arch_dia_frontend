@@ -29,7 +29,7 @@ function Sidebar() {
 
   return (
     <nav className="sidebar">
-      <h2 className="sidebar-title">🌐 Network Dashboard</h2>
+      <h2 className="sidebar-title">📡 Network Dashboard</h2>
       <ul className="sidebar-list">
         <li>
           <NavLink
@@ -130,10 +130,12 @@ function Sidebar() {
               color: 'white',
               display: 'flex',
               alignItems: 'center',
+              gap: '8px', 
               cursor: 'pointer',
-              padding: '10px',
+              padding: '10px 16px',
               borderRadius: '6px',
               width: '100%',
+              textAlign: 'left'
             }}
           >
             <FaSignOutAlt className="sidebar-icon" /> Logout
