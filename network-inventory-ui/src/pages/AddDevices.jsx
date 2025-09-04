@@ -93,6 +93,17 @@ const isValidIPv6 = (ip) =>
           if (respondersSet.has(device.ipAddress) && device.status.toLowerCase() !== 'online') {
             try {
               await updateDevice(device.ipAddress, { ...device, status: 'Online' });
+              // toast.success(`${device.deviceName} (${device.ipAddress}) is now Online!`);
+              toast.success(`${device.deviceName} (${device.ipAddress}) is now Online!`, {
+                position: "bottom-right",
+                autoClose: 5000,
+                style: {
+                  backgroundColor: "#52c41a", // Green
+                  color: "#fff",
+                  fontWeight: "bold"
+                }
+              });
+
             } catch (err) {
               // Optionally handle error
               console.error(`Failed to update ${device.ipAddress}:`, err);
@@ -106,9 +117,24 @@ const isValidIPv6 = (ip) =>
         const respondersSet = new Set(response.data.responders.map(d => d.ip));
         // For each device in allDevices, if not in responders, set status offline
         for (const device of allDevices) {
-          if (!respondersSet.has(device.ipAddress) && device.status.toLowerCase() !== 'offline' && device.status.toLowerCase() !== 'Under Maintainance') {
+          if (!respondersSet.has(device.ipAddress) && device.status.toLowerCase() !== 'offline' && device.status.toLowerCase() !== 'under maintenance') {
             try {
               await updateDevice(device.ipAddress, { ...device, status: 'Offline' });
+              // toast.success(`${device.deviceName} (${device.ipAddress}) is now Offline!`);
+              toast.error(`${device.deviceName} (${device.ipAddress}) is now Offline!`, {
+                position: "bottom-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                style: {
+                  backgroundColor: "#ff4d4f", // Bright red
+                  color: "#fff",              // White text
+                  fontWeight: "bold"
+                }
+              });
+
             } catch (err) {
               // Optionally handle error
             }
