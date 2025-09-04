@@ -95,6 +95,7 @@ function UpdateDevice() {
                   onChange={handleChange}
                   className="add-device-input"
                   required
+                  disabled
                 />
               </label>
             </div>
@@ -108,6 +109,7 @@ function UpdateDevice() {
                   onChange={handleChange}
                   className="add-device-input"
                   required
+                  disabled
                 />
               </label>
             </div>

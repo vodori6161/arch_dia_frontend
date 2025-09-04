@@ -182,7 +182,7 @@ export default function DeviceMap() {
         case "offline":
           icon = redIcon;
           break;
-        case "maintenance":
+        case "under maintenance":
           icon = orangeIcon;
           break;
         default:
