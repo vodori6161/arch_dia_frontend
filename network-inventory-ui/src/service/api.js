@@ -49,6 +49,7 @@ export async function logout() {
 export async function searchDevice(ipAddress) {
     const response = await fetch(`${API_URL}/search-device/${ipAddress}`, {
         method: "GET",
+        credentials: "include",
         headers: {
             "Content-Type": "application/json"
         }
@@ -64,6 +65,7 @@ export async function searchDevice(ipAddress) {
 export async function listofDevices(){
     const response = await fetch(`${API_URL}/devices`,{
         method: "GET",
+        credentials: "include", 
         headers: {
             "Content-Type": "application/json"
         }
@@ -79,6 +81,7 @@ export async function listofDevices(){
 export async function listofRecycledDevices(){
     const response = await fetch(`${API_URL}/recycled-devices`,{
         method:"GET",
+        credentials: "include", 
         headers:{
             "Content-Type":"application/json"
         }
@@ -97,6 +100,7 @@ export async function addDevice(addedData) {
         headers: {
             "Content-Type": "application/json"
         },
+        credentials: "include", 
         body: JSON.stringify(addedData)
     });
     if (!response.ok) {
@@ -111,6 +115,7 @@ export async function updateDevice(ipAddress, updatedData) {
         headers: {
             "Content-Type": "application/json"
         },
+        credentials: "include", 
         body: JSON.stringify(updatedData)
     });
 
@@ -126,7 +131,8 @@ export async function deleteDevice(ipAddress) {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json"
-        }
+        },
+        credentials: "include", 
     });
 
     if (!response.ok) {
@@ -141,7 +147,8 @@ export async function recycledDevice(){
         method:"GET",
          headers: {
             "Content-Type": "application/json"
-        }
+        },
+        credentials: "include", 
 
     });
      if (!response.ok) {
@@ -154,14 +161,17 @@ export async function recycledDevice(){
 export async function restoreDevice(ipAddress) {
   const response = await fetch(`${API_URL}/${ipAddress}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' }
+    headers: { 'Content-Type': 'application/json' },
+    credentials: "include", 
   });
   return response.json();
 }
+
 export async function scanAllDevices(cidr) {
     const response = await fetch(`${SNMP_URL}/alldevices`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include", 
         body: JSON.stringify({ cidr })
     });
     if (!response.ok) {
@@ -175,6 +185,7 @@ export async function getDeviceInfo(ip) {
     const response = await fetch(`${SNMP_URL}/device`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include", 
         body: JSON.stringify({ ip })
     });
     if (!response.ok) {
@@ -203,6 +214,7 @@ export async function addAdmin(adminUserDto) {
     const response = await fetch(`${API_URL}/add-admin`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include", 
         body: JSON.stringify(adminUserDto)
     });
     if (!response.ok) {
@@ -214,10 +226,27 @@ export async function addAdmin(adminUserDto) {
 export async function restoreDeviceByIp(ipAddress) {
     const response = await fetch(`${API_URL}/restore-device/${ipAddress}`, {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" }
+        headers: { "Content-Type": "application/json" },
+        credentials: "include", 
     });
     if (!response.ok) {
         console.log("Error restoring device by IP");
     }
     return response.json();
+}
+
+
+// In your API service file
+export async function getLogDevices() {
+  const response = await fetch(`${API_URL}/list-of-log-devices`, {
+    method: "GET",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" }
+  });
+
+  if (!response.ok) {
+    console.log("Error fetching log devices");
+  }
+
+  return response.json();
 }

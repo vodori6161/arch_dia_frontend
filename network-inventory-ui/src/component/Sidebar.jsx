@@ -1,4 +1,3 @@
-// src/component/Sidebar.jsx
 import { useNavigate, NavLink } from 'react-router-dom';
 import {
   FaSignOutAlt,
@@ -9,6 +8,7 @@ import {
   FaTrashAlt,
   FaRecycle,
   FaGlobe,
+  FaClipboardList // <-- new icon for Audit
 } from 'react-icons/fa';
 import { useRole } from '../context/RoleContext';
 import { logout } from '../service/api';
@@ -118,6 +118,16 @@ function Sidebar() {
                 Recycled Devices
               </NavLink>
             </li>
+            {/* New Audit Page link */}
+            <li>
+              <NavLink
+                to="/audit"
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                <FaClipboardList className="sidebar-icon" />
+                Audit Logs
+              </NavLink>
+            </li>
           </>
         )}
 
@@ -130,7 +140,7 @@ function Sidebar() {
               color: 'white',
               display: 'flex',
               alignItems: 'center',
-              gap: '8px', 
+              gap: '8px',
               cursor: 'pointer',
               padding: '10px 16px',
               borderRadius: '6px',
