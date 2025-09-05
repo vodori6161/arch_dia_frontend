@@ -1,0 +1,46 @@
+.device-status-cards {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.device-status-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(25, 118, 210, 0.10);
+  padding: 28px 38px;
+  min-width: 180px;
+  text-align: center;
+  transition: transform 0.18s, box-shadow 0.18s;
+  cursor: pointer;
+  border: 2px solid #e3e8ee;
+}
+.device-status-card:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 32px rgba(25, 118, 210, 0.18);
+  border-color: #1976d2;
+}
+.device-status-card .status-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+.device-status-online {
+  color: #43cea2;
+}
+.device-status-offline {
+  color: #d93025;
+}
+.device-status-maintenance {
+  color: #ffa726;
+}
+.device-status-card .status-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.device-status-card .status-count {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
