@@ -18,6 +18,7 @@ import DeleteDevice from './pages/DeleteDevice';
 import RecycledDevices from './pages/RecycledDevices';
 import DeviceMap from './pages/DeviceMap';
 import AddAdmin from './pages/AddAdmin';
+import AuditPage from './pages/AuditPage'; // <-- ✅ Import your Audit Page
 
 // Layout components
 import Dashboard from './component/Dashboard';
@@ -115,6 +116,16 @@ function App() {
           element={
             <Dashboard>
               <RecycledDevices />
+              <Footer />
+            </Dashboard>
+          }
+        />
+        {/* ✅ New Audit Page route */}
+        <Route
+          path="/audit"
+          element={
+            <Dashboard>
+              <AuditPage />
               <Footer />
             </Dashboard>
           }

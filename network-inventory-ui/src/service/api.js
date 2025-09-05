@@ -234,3 +234,19 @@ export async function restoreDeviceByIp(ipAddress) {
     }
     return response.json();
 }
+
+
+// In your API service file
+export async function getLogDevices() {
+  const response = await fetch(`${API_URL}/list-of-log-devices`, {
+    method: "GET",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" }
+  });
+
+  if (!response.ok) {
+    console.log("Error fetching log devices");
+  }
+
+  return response.json();
+}
