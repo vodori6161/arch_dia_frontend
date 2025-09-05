@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./Login.css";
+import "./AddAdmin.css";
 import { addAdmin } from "../service/api";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -36,16 +36,16 @@ const AddAdmin = () => {
   };
 
   return (
-    <div className="login-bg">
-      <form className="login-card" onSubmit={handleSubmit}>
-        <h2 className="login-title">Add Admin</h2>
+    <div className="add-admin-bg">
+      <form className="add-admin-card" onSubmit={handleSubmit}>
+        <h2 className="add-admin-title">Add Admin</h2>
         <input
           type="text"
           placeholder="Admin Name"
           value={adminName}
           name="adminName"
           onChange={(e) => setAdminName(e.target.value)}
-          className="login-input"
+          className="add-admin-input"
         />
         <input
           type="password"
@@ -53,11 +53,11 @@ const AddAdmin = () => {
           name="adminPassword"
           value={adminPassword}
           onChange={(e) => setAdminPassword(e.target.value)}
-          className="login-input"
+          className="add-admin-input"
         />
-        {error && <div className="login-error">{error}</div>}
-        {success && <div className="login-success">{success}</div>}
-        <button className="login-btn" type="submit">Add Admin</button>
+        {error && <div className="add-admin-error">{error}</div>}
+        {success && <div className="add-admin-success">{success}</div>}
+        <button className="add-admin-btn" type="submit">Add Admin</button>
       </form>
     </div>
   );

@@ -115,6 +115,7 @@ export default function DeviceMap() {
   // Extract unique countries
   const countries = useMemo(() => {
     const set = new Set(devices.map((d) => d.country));
+    set.delete("Unknown");
     return ["All", ...Array.from(set).sort()];
   }, [devices]);
 
@@ -182,7 +183,7 @@ export default function DeviceMap() {
         case "offline":
           icon = redIcon;
           break;
-        case "maintenance":
+        case "under maintenance":
           icon = orangeIcon;
           break;
         default:

@@ -16,8 +16,16 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    if (!username.trim() || !password.trim()) {
+    if (!username.trim() && !password.trim()) {
       setError("Please enter both username and password.");
+      return;
+    }
+    if (!username.trim()) {
+      setError("Please enter the username.");
+      return;
+    }
+    if (!password.trim()) {
+      setError("Please enter the password.");
       return;
     }
     try {

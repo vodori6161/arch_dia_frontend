@@ -1,0 +1,94 @@
+/* AddAdmin.css */
+.add-admin-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.add-admin-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+  padding: 38px 32px 32px 32px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.7s cubic-bezier(.4,0,.2,1);
+}
+
+.add-admin-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1976d2;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.add-admin-input {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1.5px solid #1976d2;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f7fafd;
+  transition: border 0.2s;
+  outline: none;
+}
+
+.add-admin-input:focus {
+  border-color: #43cea2;
+  background: #e3f2fd;
+}
+
+.add-admin-btn {
+  width: 100%;
+  padding: 13px 0;
+  background: linear-gradient(90deg, #43cea2 0%, #1976d2 100%);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.add-admin-btn:hover {
+  background: linear-gradient(90deg, #1976d2 0%, #43cea2 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(25, 118, 210, 0.13);
+}
+
+.add-admin-error {
+  color: #d93025;
+  background: #fdecec;
+  border-radius: 6px;
+  padding: 8px 0;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.add-admin-success {
+  color: #388e3c;
+  background: #e8f5e9;
+  border-radius: 6px;
+  padding: 8px 0;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
