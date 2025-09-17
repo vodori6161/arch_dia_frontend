@@ -1,22 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
+
 import './SearchDevice.css';
+import './SearchDeviceSpinner.css';
 import { searchDevice } from '../service/api';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+// Lazy load DeviceDetailsTable component
+const DeviceDetailsTable = lazy(() => import('../component/DeviceDetailsTable'));
+
+
 function SearchDevice() {
   const [ipAddress, setIpAddress] = useState('');
   const [device, setDevice] = useState(null);
-  const [error, setError] = useState('');
+  const [, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const result = await searchDevice(ipAddress);
-      console.log('Search result:', result); // Debugging
-
-      // Validate: must have required fields
       if (
         result &&
         Object.keys(result).length > 0 &&
@@ -68,39 +70,18 @@ function SearchDevice() {
         <button type="submit">Search</button>
       </form>
 
-      {/* Only render table if device has valid data */}
+      {/* Lazy load device details table if device is found */}
       {device && Object.keys(device).length > 0 && (
-        <div className="device-info">
-          <h3>📦 Device Details</h3>
-          <table className="device-table">
-            <tbody>
-              <tr>
-                <th>Name</th>
-                <td>{device.deviceName}</td>
-              </tr>
-              <tr>
-                <th>IP Address</th>
-                <td>{device.ipAddress}</td>
-              </tr>
-              <tr>
-                <th>Description</th>
-                <td>{device.description}</td>
-              </tr>
-              <tr>
-                <th>Time Up</th>
-                <td>{formatUptime(device.timeUp)}</td>
-              </tr>
-              <tr>
-                <th>Location</th>
-                <td>{device.location}</td>
-              </tr>
-              <tr>
-                <th>Status</th>
-                <td>{device.status}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <Suspense fallback={
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '180px' }}>
+            <div className="lds-ring" style={{ marginBottom: 16 }}>
+              <div></div><div></div><div></div><div></div>
+            </div>
+            <span style={{ fontSize: 18, color: '#1976d2', fontWeight: 500 }}>Loading device details...</span>
+          </div>
+        }>
+          <DeviceDetailsTable device={device} formatUptime={formatUptime} />
+        </Suspense>
       )}
     </div>
   );

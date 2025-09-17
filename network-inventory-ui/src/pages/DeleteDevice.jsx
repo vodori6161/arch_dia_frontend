@@ -105,11 +105,21 @@ function DeleteDevice() {
               Delete Device
             </button>
             {showConfirm && (
-              <div className="popup-overlay">
-                <div className="popup-modal">
-                  <p style={{marginBottom:20}}>Are you sure you want to delete this device?</p>
-                  <button className="delete-device-btn" style={{width:'100%'}} onClick={handleDelete}>Yes</button>
-                  <button className="delete-device-btn" style={{background:'#888',marginTop:10}} onClick={()=>setShowConfirm(false)}>No</button>
+              <div className="modern-popup-overlay">
+                <div className="modern-popup-modal">
+                  <div className="modern-popup-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                      <circle cx="24" cy="24" r="22" fill="#fff" stroke="#ff4d4f" strokeWidth="3" />
+                      <path d="M16 32L32 16" stroke="#ff4d4f" strokeWidth="3" strokeLinecap="round"/>
+                      <path d="M16 16L32 32" stroke="#ff4d4f" strokeWidth="3" strokeLinecap="round"/>
+                    </svg>
+                  </div>
+                  <h3 className="modern-popup-title" style={{ color: "#ff4d4f" }}>Confirm Deletion</h3>
+                  <p className="modern-popup-text">Are you sure you want to delete this device?</p>
+                  <div className="modern-popup-actions">
+                    <button className="modern-popup-btn delete" onClick={handleDelete}>Delete</button>
+                    <button className="modern-popup-btn cancel" onClick={()=>setShowConfirm(false)}>Cancel</button>
+                  </div>
                 </div>
               </div>
             )}

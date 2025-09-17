@@ -1,18 +1,32 @@
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.device-empty-animated {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  animation: fadeIn 0.8s;
+}
 /* Responsive container */
 .device-table-wrapper {
-  padding: 24px;
+  padding: 32px 12px;
   overflow-x: auto;
 }
 
 /* Table styling */
 .device-table {
   width: 100%;
-  min-width: 600px;
-  border-collapse: collapse;
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  font-size: 1rem;
-  border-radius: 8px;
+  min-width: 700px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: #fff;
+  box-shadow: 0 6px 18px rgba(25, 118, 210, 0.10);
+  font-size: 1.08rem;
+  border-radius: 16px;
   overflow: hidden;
   font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
   transition: all 0.3s ease;
@@ -20,42 +34,66 @@
 
 /* Header cells - dark professional look */
 .device-table th {
-  background-color: #1a1a1a; /* Dark charcoal */
-  color: #ffffff;
-  padding: 16px 20px;
+  background-color: #1976d2;
+  color: #fff;
+  padding: 18px 22px;
   text-align: left;
-  font-weight: 600;
-  font-size: 1.1rem;
-  letter-spacing: 0.3px;
-  border-bottom: 2px solid #333;
+  font-weight: 700;
+  font-size: 1.18rem;
+  letter-spacing: 0.5px;
+  border-bottom: 2.5px solid #1565c0;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Header hover effect */
 .device-table th:hover {
-  background-color: #2a2a2a;
+  background-color: #1565c0;
   color: #b3e5fc;
 }
 
 /* Body cells */
 .device-table td {
-  padding: 14px 20px;
-  border: 1px solid #e0e0e0;
+  padding: 16px 22px;
+  border: 1px solid #e3e8ee;
   text-align: left;
-  font-size: 1rem;
+  font-size: 1.08rem;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 /* Zebra striping */
 .device-table tr:nth-child(even) {
-  background-color: #f9f9f9;
+  background-color: #f6fafd;
 }
 
 /* Hover effect on rows */
 .device-table tr:hover {
-  background-color: #f0f4f8;
-  transform: scale(1.005);
+  background-color: #e3f2fd;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  transform: scale(1.008);
   cursor: pointer;
+  border-radius: 12px;
+}
+/* Device name cell bold */
+.device-name-cell {
+  font-weight: 600;
+  color: #1976d2;
+  font-size: 1.13rem;
+}
+
+/* Status badge styles */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: #f6fafd;
+  min-width: 90px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  transition: background 0.2s, color 0.2s;
 }
 
 /* Optional: Active row click effect */

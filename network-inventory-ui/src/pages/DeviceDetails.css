@@ -1,3 +1,44 @@
+.device-details-loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(67, 206, 162, 0.10);
+  margin: 40px auto;
+  max-width: 900px;
+  animation: loginFadeIn 0.7s cubic-bezier(.4,0,.2,1);
+}
+
+.login-spinner {
+  display: inline-block;
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+.login-spinner div {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: 6px;
+  border: 4px solid #43cea2;
+  border-radius: 50%;
+  animation: loginSpinnerAnim 1.2s cubic-bezier(.5,.1,.5,1) infinite;
+  border-color: #43cea2 transparent transparent transparent;
+}
+.login-spinner div:nth-child(1) { animation-delay: -0.45s; }
+.login-spinner div:nth-child(2) { animation-delay: -0.3s; }
+.login-spinner div:nth-child(3) { animation-delay: -0.15s; }
+.login-spinner div:nth-child(4) { animation-delay: 0s; }
+
+@keyframes loginSpinnerAnim {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
 .device-status-cards {
   display: flex;
   justify-content: center;
@@ -43,4 +84,75 @@
   font-size: 2.1rem;
   font-weight: 700;
   margin-bottom: 2px;
+}
+
+/* Popup styles */
+.device-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(25, 118, 210, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s;
+}
+
+.device-popup-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(25, 118, 210, 0.22);
+  padding: 32px 38px 24px 38px;
+  min-width: 340px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  animation: popupSlideIn 0.35s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+.device-popup-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #1976d2;
+  cursor: pointer;
+  transition: color 0.18s;
+}
+.device-popup-close:hover {
+  color: #d93025;
+}
+.device-popup-list {
+  margin-top: 18px;
+}
+.device-popup-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #e3e8ee;
+  font-size: 1.08rem;
+  display: flex;
+  align-items: center;
+}
+.device-popup-item:last-child {
+  border-bottom: none;
+}
+.device-popup-empty {
+  color: #888;
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 24px 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popupSlideIn {
+  from { transform: translateY(40px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
 }

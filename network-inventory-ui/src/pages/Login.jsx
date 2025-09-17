@@ -4,28 +4,36 @@ import { useNavigate } from "react-router-dom";
 import { loginUser, loginAdmin, loginNetworkAdmin } from "../service/api";
 import { useRole } from "../context/RoleContext";
 import { FaUser, FaLock, FaUserShield } from "react-icons/fa";
+import { FaExclamationCircle } from "react-icons/fa";
 
 const Login = () => {
   const [role, setRoleState] = useState("user");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [usernameError, setUsernameError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [credentialError, setCredentialError] = useState("");
   const navigate = useNavigate();
   const { setRole } = useRole();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setUsernameError("");
+    setPasswordError("");
+    setCredentialError("");
     if (!username.trim() && !password.trim()) {
-      setError("Please enter both username and password.");
+      setUsernameError("Please enter the username.");
+      setPasswordError("Please enter the password.");
       return;
     }
     if (!username.trim()) {
-      setError("Please enter the username.");
+      setUsernameError("Please enter the username.");
       return;
     }
     if (!password.trim()) {
-      setError("Please enter the password.");
+      setPasswordError("Please enter the password.");
       return;
     }
     try {
@@ -43,10 +51,10 @@ const Login = () => {
       if (result === true) {
         navigate("/network-structure");
       } else {
-        setError("Invalid credentials.");
+        setCredentialError("Invalid credentials.");
       }
     } catch (err) {
-      setError("Login failed. Please try again.");
+      setCredentialError("Login failed. Please try again.");
     }
   };
 
@@ -84,6 +92,12 @@ const Login = () => {
             className="login-input"
           />
         </div>
+        {usernameError && (
+          <div className="login-error animated-error" style={{marginTop: '-10px', marginBottom: '10px'}}>
+            <FaExclamationCircle style={{color:'#d93025', marginRight:6, fontSize:'1.1em', verticalAlign:'middle'}} />
+            {usernameError}
+          </div>
+        )}
 
         <div className="input-group">
           <FaLock className="input-icon" />
@@ -95,8 +109,19 @@ const Login = () => {
             className="login-input"
           />
         </div>
+        {passwordError && (
+          <div className="login-error animated-error" style={{marginTop: '-10px', marginBottom: '10px'}}>
+            <FaExclamationCircle style={{color:'#d93025', marginRight:6, fontSize:'1.1em', verticalAlign:'middle'}} />
+            {passwordError}
+          </div>
+        )}
 
-        {error && <div className="login-error">{error}</div>}
+        {credentialError && (
+          <div className="login-error animated-error" style={{marginTop: '-10px', marginBottom: '10px'}}>
+            <FaExclamationCircle style={{color:'#d93025', marginRight:6, fontSize:'1.1em', verticalAlign:'middle'}} />
+            {credentialError}
+          </div>
+        )}
 
         <button className="login-btn" type="submit">Sign in</button>
       </form>

@@ -5,8 +5,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 // Public pages
 import Home from './pages/Home';
 import Login from './pages/Login';
-import AdminLogin from './pages/AdminLogin';
-import UserLogin from './pages/UserLogin';
+//import AdminLogin from './pages/AdminLogin';
+//import UserLogin from './pages/UserLogin';
 
 // Dashboard pages
 import NetworkStructure from './pages/NetworkStructure';
@@ -26,6 +26,12 @@ import Footer from './component/Footer';
 
 import './App.css';
 
+
+// Helper function to wrap dashboard routes with Dashboard and Footer
+function dashboardRoute(path, Component) {
+  return <Route path={path} element={<Dashboard><Component /><Footer /></Dashboard>} />;
+}
+
 function App() {
   return (
     <Router>
@@ -33,103 +39,18 @@ function App() {
         {/* Public routes */}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/login/admin" element={<AdminLogin />} />
-        <Route path="/login/user" element={<UserLogin />} />
 
-        {/* Dashboard routes */}
-        <Route
-          path="/network-structure"
-          element={
-            <Dashboard>
-              <NetworkStructure />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        <Route
-          path="/device-details"
-          element={
-            <Dashboard>
-              <DeviceDetails />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        <Route
-          path="/search-device"
-          element={
-            <Dashboard>
-              <SearchDevice />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        <Route
-          path="/device-map"
-          element={
-            <Dashboard>
-              <DeviceMap />
-              <Footer />
-            </Dashboard>
-          }
-        />
-
-        {/* Admin-only routes */}
-        <Route
-          path="/add-admin"
-          element={
-            <Dashboard>
-              <AddAdmin />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        <Route
-          path="/add-devices"
-          element={
-            <Dashboard>
-              <AddDevices />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        <Route
-          path="/update-device"
-          element={
-            <Dashboard>
-              <UpdateDevice />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        <Route
-          path="/delete-device"
-          element={
-            <Dashboard>
-              <DeleteDevice />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        <Route
-          path="/recycled-device"
-          element={
-            <Dashboard>
-              <RecycledDevices />
-              <Footer />
-            </Dashboard>
-          }
-        />
-        {/* ✅ New Audit Page route */}
-        <Route
-          path="/audit"
-          element={
-            <Dashboard>
-              <AuditPage />
-              <Footer />
-            </Dashboard>
-          }
-        />
+        {/* Dashboard routes using helper */}
+        {dashboardRoute("/network-structure", NetworkStructure)}
+        {dashboardRoute("/device-details", DeviceDetails)}
+        {dashboardRoute("/search-device", SearchDevice)}
+        {dashboardRoute("/device-map", DeviceMap)}
+        {dashboardRoute("/add-admin", AddAdmin)}
+        {dashboardRoute("/add-devices", AddDevices)}
+        {dashboardRoute("/update-device", UpdateDevice)}
+        {dashboardRoute("/delete-device", DeleteDevice)}
+        {dashboardRoute("/recycled-device", RecycledDevices)}
+        {dashboardRoute("/audit", AuditPage)}
       </Routes>
     </Router>
   );
